@@ -181,6 +181,7 @@ class WPECB_Products
         $rows = $this->db->query(
             "SELECT
                 pc.id as product_class_id,
+                pc.product_code,
                 pc.price01,
                 pc.price02,
                 pc.stock,
@@ -193,7 +194,7 @@ class WPECB_Products
             LEFT JOIN dtb_class_category cs2 ON pc.class_category_id2 = cs2.id
             WHERE pc.product_id = ?
               AND pc.visible = 1
-            ORDER BY pc.sort_no ASC",
+            ORDER BY pc.id ASC",
             [$product_id]
         );
 
